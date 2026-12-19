@@ -10,6 +10,7 @@ import csv
 import json
 from pathlib import Path
 
+from src.core.config_loader import DEFAULT_METADATA_DIR
 from src.core.models import VoiceItem
 
 
@@ -21,7 +22,7 @@ class MetadataExporter:
     @type output_dir: Path
     """
 
-    def __init__(self, output_dir: Path | str = "data/metadata") -> None:
+    def __init__(self, output_dir: Path | str = DEFAULT_METADATA_DIR) -> None:
         """
         初始化元数据导出器。
 

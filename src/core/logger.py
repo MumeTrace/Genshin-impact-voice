@@ -7,12 +7,15 @@
 """
 
 import logging
+import sys
 from pathlib import Path
+
+from src.core.config_loader import DEFAULT_LOG_DIR
 
 
 def setup_logger(
     name: str = "genshin_voice",
-    log_dir: Path | str = "logs",
+    log_dir: Path | str = DEFAULT_LOG_DIR,
     level: int = logging.INFO,
 ) -> logging.Logger:
     """
@@ -41,15 +44,16 @@ def setup_logger(
         datefmt="%Y-%m-%d %H:%M:%S",
     )
 
-    console_handler = logging.StreamHandler()
-    console_handler.setFormatter(formatter)
-
     file_handler = logging.FileHandler(
         log_path / f"{name}.log",
         encoding="utf-8",
     )
     file_handler.setFormatter(formatter)
 
-    logger.addHandler(console_handler)
+    if sys.stderr is not None:
+        console_handler = logging.StreamHandler()
+        console_handler.setFormatter(formatter)
+        logger.addHandler(console_handler)
+
     logger.addHandler(file_handler)
     return logger

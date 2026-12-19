@@ -1,10 +1,11 @@
 """
 @author: MumeTrace
 @date: 2026-12-19
-@version: v0.2.0
+@version: v0.3.0
 @summary: 桌面图形界面主模块。
 @description: 提供 Wiki URL 选择、中英日韩配音语言选择、角色名称搜索匹配、单个下载与批量全部下载功能。
 @change: 2026-12-19 MumeTrace 新增配音语言下拉选择（zh/en/ja/ko）并透传至下载服务。
+@change: 2026-12-19 MumeTrace 同步窗口版本标题至 v0.3.0 以适配 B站 BWIKI 完整接入。
 """
 
 import threading
@@ -41,7 +42,7 @@ class VoiceCrawlerApp:
         @type service: CrawlerService | None
         """
         self.root = root
-        self.root.title("原神 Wiki 语音爬虫 v0.2.0")
+        self.root.title("原神 Wiki 语音爬虫 v0.3.0")
         self.root.geometry("760x560")
         self.root.minsize(640, 460)
 
@@ -279,13 +280,17 @@ class VoiceCrawlerApp:
         def worker() -> None:
             try:
                 items = self.service.download_character(entry, language=language)
+                if items:
+                    msg = f"角色 [{entry.name}]（{lang_label}）下载完成，共 {len(items)} 条语音。"
+                    status = f"[{entry.name}] ({lang_label}) 下载完成"
+                else:
+                    msg = f"角色 [{entry.name}]（{lang_label}）暂无可下载语音。"
+                    status = f"[{entry.name}] ({lang_label}) 暂无语音"
                 self.root.after(
                     0,
                     lambda: (
-                        self._append_log(
-                            f"角色 [{entry.name}]（{lang_label}）下载完成，共 {len(items)} 条语音。"
-                        ),
-                        self._set_busy(False, f"[{entry.name}] ({lang_label}) 下载完成"),
+                        self._append_log(msg),
+                        self._set_busy(False, status),
                     ),
                 )
             except Exception as exc:
