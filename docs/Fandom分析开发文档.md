@@ -6,9 +6,7 @@
 - 调研日期：2026-12-19
 - 目标站点：`https://genshin-impact.fandom.com/`
 
-> **真实性说明**：本文档基于公开资料整理，区分「已确认机制」与「待实机抓包/请求核验项」。编写解析器前需确认本机网络可达性及目标页面模板结构。
-
-## 一、站点技术特征（已确认）
+## 一、站点结构与特征
 - **底层架构**：基于 **MediaWiki** 托管的国际化百科站点。
 - **编程接口**：提供标准官方 MediaWiki API：`https://genshin-impact.fandom.com/api.php`。
   - 获取页面 HTML：`action=parse&page=<页面名>&format=json`
@@ -25,7 +23,7 @@
 3. **请求头与限速**：设置清晰的自定义 `User-Agent`（避免被默认脚本 UA 拦截），保留请求间隔（建议 `>= 1.0s`）。
 4. **存储路径**：按 `data/audio/<角色名>/<语言代码>/<语音标题>.ogg` 归档，元数据导出为 `data/metadata/<角色名>_<语言代码>.json`。
 
-## 三、待实机核验项
+## 三、待确认事项
 - 本机网络直连 `genshin-impact.fandom.com` 与 `static.wikia.nocookie.net` 的可达性与超时表现。
 - 中/英/日/韩语音子页面命名规律及各角色覆盖完整度。
 - 音频直链是否带查询参数（如 `?cb=...`）以及去重规则。
