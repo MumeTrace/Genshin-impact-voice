@@ -12,9 +12,7 @@ from typing import Any
 
 from src.core.models import WikiSite
 
-# 假设当前文件位于 <项目根目录>/src/core/config.py
-# parents[0] 是 core，parents[1] 是 src，parents[2] 是项目根目录
-# 如果你的文件在 src/config.py（只嵌套了一层），请改成 parents[1]
+# 文件动态定位
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CONFIG_PATH = PROJECT_ROOT / "config" / "configuration.json"
 
