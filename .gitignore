@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.coverage
+
+# Virtual environments
+.venv/
+venv/
+env/
+conda-meta/
+
+# IDE & Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs
+logs/
+*.log
+
+# Downloaded crawler outputs
+data/audio/
+data/metadata/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
